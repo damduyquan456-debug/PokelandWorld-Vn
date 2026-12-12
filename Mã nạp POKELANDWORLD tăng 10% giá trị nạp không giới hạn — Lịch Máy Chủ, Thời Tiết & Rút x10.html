@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mã nạp POKELANDWORLD tăng 10% giá trị nạp không giới hạn — Lịch Máy Chủ, Thời Tiết &amp; Rút x10</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      backdrop-filter: blur(12px);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      border-color: rgba(96, 165, 250, 0.5);
+      box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.45);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-200">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
+          <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">Mã nạp POKELANDWORLD tăng 10% giá trị nạp không giới hạn</h1>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">UTC+7</span>
+          </div>
+          <p class="text-xs text-slate-400">Chuẩn hóa toàn bộ lịch máy chủ, thời tiết &amp; rút x10 theo Giờ Việt Nam</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400">Giờ VN:</span>
+          <span id="clock-vn" class="font-mono font-semibold text-white">--:--:--</span>
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <span class="text-slate-400 hidden sm:inline">UTC+0:</span>
+          <span id="clock-utc" class="font-mono text-slate-300 hidden sm:inline">--:--:--</span>
+        </div>
+
+        <a href="https://masterswallet.app/pw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all">
+          <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+          <span>Nạp tiền (+10%)</span>
+        </a>
+
+        <button id="btn-toggle-alerts" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800">
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+          <span id="alert-btn-label">Bật thông báo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Top-up Promo Banner -->
+    <section class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-purple-500/15 border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4" aria-label="Nạp tiền">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-500 text-slate-950 uppercase">Nạp tiền · Ưu đãi +10%</span>
+          <span class="text-xs text-amber-200 font-medium">Không giới hạn số lần nạp</span>
+        </div>
+        <h2 class="text-sm sm:text-base font-bold text-white">
+          Nhập mã <span class="font-mono text-amber-300 bg-slate-950/70 px-2 py-0.5 rounded border border-amber-500/30">POKELANDWORLD</span> để tăng 10% giá trị nạp
+        </h2>
+        <p class="text-xs text-slate-300">Thanh toán trực tiếp tại cổng nạp chính thức MastersWallet.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button id="btn-copy-code" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 transition-colors">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Sao chép mã</span>
+        </button>
+        <a href="https://masterswallet.app/pw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-lg shadow-amber-500/20 transition-all">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>Nạp tiền ngay</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Overview Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Tổng quan nhanh">
+      <!-- Live/Next Event -->
+      <button type="button" data-jump-tab="events" class="text-left glass-card rounded-2xl p-4 flex flex-col justify-between gap-2.5 hover:border-blue-500/50 transition-colors cursor-pointer">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+            <i data-lucide="calendar-clock" class="w-4 h-4"></i> Sự kiện máy chủ
+          </span>
+          <span id="overview-event-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-800 text-slate-300">Đang tải</span>
+        </div>
+        <div>
+          <div id="overview-event-title" class="text-base font-bold text-white">--</div>
+          <div id="overview-event-time" class="text-xs text-slate-400 mt-0.5">--</div>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs w-full">
+          <span class="text-slate-400">Đếm ngược:</span>
+          <span id="overview-event-countdown" class="font-mono font-semibold text-amber-300">--</span>
+        </div>
+      </button>
+
+      <!-- Live/Next Weather -->
+      <button type="button" data-jump-tab="weather" class="text-left glass-card rounded-2xl p-4 flex flex-col justify-between gap-2.5 hover:border-cyan-500/50 transition-colors cursor-pointer">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+            <i data-lucide="cloud-snow" class="w-4 h-4"></i> Thời tiết (Giờ VN)
+          </span>
+          <span id="overview-weather-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-800 text-slate-300">Đang tải</span>
+        </div>
+        <div>
+          <div id="overview-weather-title" class="text-base font-bold text-white">--</div>
+          <div id="overview-weather-time" class="text-xs text-slate-400 mt-0.5">--</div>
+          <div id="overview-weather-next" class="text-[11px] text-cyan-300/90 mt-1 truncate">Sắp tới: --</div>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs w-full">
+          <span class="text-slate-400">Trạng thái:</span>
+          <span id="overview-weather-countdown" class="font-mono font-semibold text-cyan-300">--</span>
+        </div>
+      </button>
+
+      <!-- Today's & Upcoming x10 Rotation -->
+      <button type="button" data-jump-tab="rotation" class="text-left glass-card rounded-2xl p-4 flex flex-col justify-between gap-2.5 hover:border-purple-500/50 transition-colors cursor-pointer">
+        <div class="flex items-center justify-between w-full">
+          <span class="text-xs font-semibold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> Rút x10 hôm nay
+          </span>
+          <span id="overview-rotation-date" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">12/12/2026</span>
+        </div>
+        <div>
+          <div id="overview-rotation-title" class="text-base font-bold text-white">Core of Zygarde</div>
+          <div id="overview-rotation-meta" class="text-xs text-slate-400 mt-0.5">Dragon · Ground · 160 Shards</div>
+          <div id="overview-rotation-next" class="text-[11px] text-purple-300/90 mt-1 truncate">Sắp tới: 13/12 Magearna → 14/12 Volcanion</div>
+        </div>
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs w-full">
+          <span class="text-slate-400">Đổi banner (07:00 VN):</span>
+          <span id="overview-rotation-countdown" class="font-mono font-semibold text-purple-300">--</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Chức năng chính">
+      <button type="button" role="tab" aria-selected="true" data-tab="events" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+        <span>Thông báo lịch máy chủ</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="weather" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+        <i data-lucide="cloud-sun" class="w-4 h-4"></i>
+        <span>Thời tiết (Giờ Việt Nam)</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-tab="rotation" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white transition-all whitespace-nowrap">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Lịch rút x10</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: SERVER SCHEDULE & NOTIFICATIONS -->
+    <section id="panel-events" role="tabpanel" class="space-y-6">
+      <!-- Notification Control Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="volume-2" class="w-4 h-4 text-blue-400"></i>
+            Cài đặt thông báo sự kiện tự động
+          </h2>
+          <p class="text-xs text-slate-400">Nhận chuông báo &amp; thông báo nổi trên màn hình trước khi sự kiện máy chủ bắt đầu theo giờ Việt Nam.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+            <span>Nhắc trước:</span>
+            <select id="select-lead-time" class="bg-slate-950 text-white border border-slate-700 rounded px-2 py-1 text-xs focus:outline-none focus:border-blue-500">
+              <option value="5">5 phút</option>
+              <option value="10" selected>10 phút</option>
+              <option value="15">15 phút</option>
+              <option value="30">30 phút</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-300 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800 cursor-pointer">
+            <input id="chk-sound" type="checkbox" checked class="accent-blue-500 w-3.5 h-3.5" />
+            <span>Âm thanh chuông</span>
+          </label>
+          <button id="btn-test-notify" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-colors">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            <span>Thử thông báo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Daily Events List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Lịch sự kiện hằng ngày (UTC+7)</h3>
+          <span class="text-xs text-slate-400">Tự động cập nhật trạng thái theo đồng hồ Việt Nam</span>
+        </div>
+        <div id="events-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Recurring & Server Launch -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="battery-charging" class="w-4 h-4 text-amber-400"></i>
+              Sự kiện lặp: Pikachu's Friendship (VIT Feast)
+            </h3>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">3 lần / ngày</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Nhận thể lực miễn phí <strong>3 lần mỗi ngày</strong>. Lượt tiếp theo sẽ mở khóa sau đúng <strong>4 giờ</strong> kể từ lần nhận trước đó.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button id="btn-vit-claim" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 transition-colors">
+              Đánh dấu vừa nhận VIT (Đếm 4h)
+            </button>
+            <span id="vit-timer-text" class="text-xs font-mono text-slate-400">Chưa đặt bộ đếm 4 giờ</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="server" class="w-4 h-4 text-emerald-400"></i>
+              Thông báo mở máy chủ (Server Launch)
+            </h3>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Đã mở</span>
+          </div>
+          <div id="server-launch-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEATHER (VIETNAM TIME) -->
+    <section id="panel-weather" role="tabpanel" class="hidden space-y-6">
+      <!-- Upcoming & Monthly Weather Schedule (VN Time) -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-cyan-400"></i>
+              Lịch thời tiết tháng 12/2026 (Giờ Việt Nam UTC+7)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Đầy đủ 29 ngày có thời tiết trong tháng 12 (ngày 05 &amp; 18 không có thời tiết), tự động quy đổi từ UTC+0 sang giờ VN.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-weather-scope="upcoming" class="weather-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white">Đang &amp; Sắp tới</button>
+            <button type="button" data-weather-scope="all" class="weather-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">Tất cả tháng 12</button>
+          </div>
+        </div>
+        <div id="weather-schedule-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Weather Spawns Lookup -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-indigo-400"></i>
+              Tra cứu Pokémon xuất hiện theo 9 loại thời tiết
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Chọn loại thời tiết hoặc nhập tên Pokémon (★ nổi bật) để lọc nhanh.</p>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="input-weather-search" type="text" placeholder="Tìm Pokémon hoặc thời tiết..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+          </div>
+        </div>
+
+        <div id="weather-filter-pills" class="flex flex-wrap gap-2"></div>
+        <div id="weather-spawns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: X10 ROTATION SCHEDULE -->
+    <section id="panel-rotation" role="tabpanel" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+              Lịch rút x10 — Legendary Capsule (Tháng 12/2026)
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Thời gian đổi banner mới hằng ngày: <strong class="text-purple-300">07:00 sáng Giờ Việt Nam</strong> (00:00 UTC+0).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-rot-tab="legendary" class="rot-subtab px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white">Legendary Capsule</button>
+            <button type="button" data-rot-tab="happy" class="rot-subtab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">Happy Exchange</button>
+            <button type="button" data-rot-tab="flash" class="rot-subtab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white">Flash Rotation</button>
+          </div>
+        </div>
+
+        <!-- Legendary Capsule Content -->
+        <div id="rot-panel-legendary" class="space-y-4">
+          <!-- Scope + Search + Type Filter -->
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 shrink-0">
+              <button type="button" data-rot-scope="upcoming" class="rot-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white">Từ hôm nay &amp; Sắp tới</button>
+              <button type="button" data-rot-scope="all" class="rot-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">Cả tháng 12</button>
+            </div>
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="input-rotation-search" type="text" placeholder="Tìm tên Pokémon (vd: Zygarde, Magearna, Volcanion, Arceus)..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+            </div>
+            <select id="select-rotation-type" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+              <option value="ALL">Tất cả hệ &amp; vai trò</option>
+              <option value="SUPPORT">Chỉ hiện SUPPORT</option>
+              <option value="FAV">Đã đánh dấu quan tâm ★</option>
+              <option value="Dragon">Hệ Dragon</option>
+              <option value="Steel">Hệ Steel</option>
+              <option value="Psychic">Hệ Psychic</option>
+              <option value="Fire">Hệ Fire</option>
+              <option value="Water">Hệ Water</option>
+              <option value="Fairy">Hệ Fairy</option>
+              <option value="Rock">Hệ Rock</option>
+              <option value="Ground">Hệ Ground</option>
+              <option value="Ghost">Hệ Ghost</option>
+              <option value="Normal">Hệ Normal</option>
+            </select>
+          </div>
+
+          <div id="rotation-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Happy Exchange -->
+        <div id="rot-panel-happy" class="hidden py-10 text-center space-y-2 border border-dashed border-slate-800 rounded-xl bg-slate-900/40">
+          <i data-lucide="hourglass" class="w-8 h-8 text-amber-400 mx-auto"></i>
+          <h3 class="text-sm font-bold text-white">Happy Exchange — Sắp ra mắt (Coming Soon)</h3>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">Lịch Pokeland World Happy Exchange sẽ được cập nhật ngay khi trang nguồn công bố chính thức.</p>
+        </div>
+
+        <!-- Flash Rotation -->
+        <div id="rot-panel-flash" class="hidden py-10 text-center space-y-2 border border-dashed border-slate-800 rounded-xl bg-slate-900/40">
+          <i data-lucide="zap" class="w-8 h-8 text-cyan-400 mx-auto"></i>
+          <h3 class="text-sm font-bold text-white">Flash Rotation — Sắp ra mắt (Coming Soon)</h3>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">Lịch Pokeland World Flash Rotation sẽ được cập nhật ngay khi trang nguồn công bố chính thức.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-6 border-t border-slate-900 text-center text-xs text-slate-500">
+    Dữ liệu tham khảo từ Pokeland World Helper (pokeworldhelper.pages.dev) · Đã quy đổi toàn bộ sang Giờ Việt Nam (UTC+7).
+  </footer>
+
+  <script>
+    (function () {
+      // ================== GROUNDED DATA ==================
+      const SERVER_LAUNCHES = [
+        { name: "S1 + S2", utc: "11/12 · 12:00 UTC+0", vn: "11/12 · 19:00 Giờ VN", status: "ĐÃ MỞ" },
+        { name: "S3 + S4", utc: "11/12 · 18:00 UTC+0", vn: "12/12 · 01:00 Giờ VN", status: "ĐÃ MỞ" },
+        { name: "S5 + S6", utc: "12/12 · 00:00 UTC+0", vn: "12/12 · 07:00 Giờ VN", status: "ĐÃ MỞ" }
+      ];
+
+      const DAILY_EVENTS = [
+        {
+          id: "world_boss",
+          name: "World Boss · White Kyurem",
+          desc: "Boss toàn máy chủ (thời lượng 22 giờ)",
+          vnStartMin: 7 * 60,
+          vnEndMin: 29 * 60,
+          vnLabel: "07:00 – 05:00 (+1)",
+          utcLabel: "00:00 – 22:00 UTC+0",
+          category: "Boss"
+        },
+        {
+          id: "pokemon_transport",
+          name: "Pokémon Transport",
+          desc: "Vận chuyển & Cướp (Transport & Plunder · 22 giờ)",
+          vnStartMin: 7 * 60,
+          vnEndMin: 29 * 60,
+          vnLabel: "07:00 – 05:00 (+1)",
+          utcLabel: "00:00 – 22:00 UTC+0",
+          category: "Hoạt động"
+        },
+        {
+          id: "monster_riot_1",
+          name: "Monster Riot (Lượt 1)",
+          desc: "30 phút · Mảnh Pokémon + Vàng",
+          vnStartMin: 16 * 60,
+          vnEndMin: 16 * 60 + 30,
+          vnLabel: "16:00 – 16:30",
+          utcLabel: "09:00 – 09:30 UTC+0",
+          category: "Săn mảnh"
+        },
+        {
+          id: "treasure_raid",
+          name: "Treasure Raid",
+          desc: "Mở cửa 30 phút · Săn kho báu",
+          vnStartMin: 20 * 60,
+          vnEndMin: 20 * 60 + 30,
+          vnLabel: "20:00 – 20:30",
+          utcLabel: "13:00 – 13:30 UTC+0",
+          category: "Kho báu"
+        },
+        {
+          id: "guild_war",
+          name: "Guild War (Thứ Bảy)",
+          desc: "Bang chiến cuối tuần · 90 phút",
+          vnStartMin: 2 * 60 + 30,
+          vnEndMin: 4 * 60,
+          vnLabel: "02:30 – 04:00 (Rạng sáng)",
+          utcLabel: "19:30 – 21:00 UTC+0",
+          category: "Bang hội"
+        },
+        {
+          id: "day_reset",
+          name: "Day Reset (Làm mới ngày)",
+          desc: "Reset nhiệm vụ & hoạt động hằng ngày",
+          vnStartMin: 4 * 60,
+          vnEndMin: 4 * 60 + 5,
+          vnLabel: "04:00 sáng",
+          utcLabel: "21:00 UTC+0",
+          category: "Hệ thống"
+        },
+        {
+          id: "monster_riot_2",
+          name: "Monster Riot (Lượt 2)",
+          desc: "30 phút · Mảnh Pokémon + Vàng",
+          vnStartMin: 4 * 60,
+          vnEndMin: 4 * 60 + 30,
+          vnLabel: "04:00 – 04:30 sáng",
+          utcLabel: "21:00 – 21:30 UTC+0",
+          category: "Săn mảnh"
+        }
+      ];
+
+      // Full December 2026 Weather Schedule (UTC+0 source -> auto-converted to VN UTC+7)
+      const WEATHER_RAW_UTC = [
+        [1, "Light Snow", "09:27", "11:27"], [1, "Light Snow", "21:01", "22:01"],
+        [2, "Sandstorm", "13:42", "15:42"], [2, "Light Snow", "22:23", "23:23"],
+        [3, "Heavy Rain", "11:35", "13:35"], [3, "Rainstorm", "16:53", "17:53"],
+        [4, "Sandstorm", "10:39", "12:39"], [4, "Blizzard", "21:59", "22:59"],
+        [6, "Sandstorm", "15:57", "17:57"],
+        [7, "Foggy", "08:12", "09:12"], [7, "Foggy", "19:05", "20:05"],
+        [8, "Sandstorm", "08:03", "09:03"], [8, "Rain", "18:34", "20:34"],
+        [9, "Rain", "08:44", "09:44"], [9, "Heavy Rain", "18:28", "20:28"],
+        [10, "Snow", "10:05", "12:05"], [10, "Foggy", "20:56", "21:56"],
+        [11, "Rainstorm", "12:48", "13:48"], [11, "Light Snow", "20:53", "22:53"],
+        [12, "Light Snow", "11:26", "13:26"], [12, "Foggy", "19:12", "21:12"],
+        [13, "Sandstorm", "11:09", "12:09"],
+        [14, "Blizzard", "10:45", "12:45"], [14, "Heavy Rain", "21:45", "22:45"],
+        [15, "Snow", "13:51", "15:51"],
+        [16, "Rain", "12:55", "14:55"], [16, "Rain", "19:21", "20:21"],
+        [17, "Sandstorm", "08:52", "09:52"],
+        [19, "Blizzard", "22:57", "23:57"],
+        [20, "Rain", "18:46", "20:46"],
+        [21, "Sandstorm", "11:59", "13:59"],
+        [22, "Light Snow", "12:56", "13:56"], [22, "Rain", "21:28", "23:28"],
+        [23, "Rain", "12:09", "14:09"],
+        [24, "Sandstorm", "12:49", "13:49"], [24, "Foggy", "22:14", "23:14"],
+        [25, "Rainstorm", "13:56", "15:56"], [25, "Snow", "18:58", "20:58"],
+        [26, "Heavy Rain", "13:44", "14:44"],
+        [27, "Sandstorm", "12:28", "14:28"], [27, "Rain", "16:35", "17:35"],
+        [28, "Rainstorm", "22:28", "23:28"],
+        [29, "Light Snow", "08:23", "09:23"], [29, "Foggy", "15:09", "17:09"],
+        [30, "Rainstorm", "11:36", "12:36"], [30, "Sandstorm", "20:41", "21:41"],
+        [31, "Snow", "08:05", "10:05"], [31, "Snow", "19:02", "21:02"]
+      ];
+
+      const WEATHER_VI_MAP = {
+        "Sunny": "Nắng (Sunny)",
+        "Rain": "Mưa vừa (Rain)",
+        "Heavy Rain": "Mưa lớn (Heavy Rain)",
+        "Rainstorm": "Mưa bão (Rainstorm)",
+        "Sandstorm": "Bão cát (Sandstorm)",
+        "Foggy": "Sương mù (Foggy)",
+        "Light Snow": "Tuyết nhẹ (Light Snow)",
+        "Snow": "Tuyết rơi (Snow)",
+        "Blizzard": "Bão tuyết (Blizzard)"
+      };
+
+      const WEATHER_SPAWNS = [
+        {
+          type: "Sunny",
+          code: "Sunny",
+          viName: "Nắng (Sunny)",
+          normal: 40,
+          advanced: 51,
+          spawns: ["Mareep ★", "Turtwig ★", "Fletchling ★", "Diglett ★", "Vulpix ★", "Flareon ★", "Grubbin ★", "Flaaffy ★", "Leafeon ★", "Litwick ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Rain",
+          code: "ComXRain",
+          viName: "Mưa vừa (Rain)",
+          normal: 37,
+          advanced: 50,
+          spawns: ["Ralts ★", "Turtwig ★", "Kirlia ★", "Piplup ★", "Farfetch'd ★", "Shellder ★", "Goomy ★", "Land Forme Shaymin ★", "Litwick ★", "Celebi ★", "Mew ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Phione ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Heavy Rain",
+          code: "BigRain",
+          viName: "Mưa lớn (Heavy Rain)",
+          normal: 37,
+          advanced: 53,
+          spawns: ["Froakie ★", "Shellder ★", "Chikorita ★", "Goomy ★", "Frogadier ★", "Mareanie ★", "Piplup ★", "Farfetch'd ★", "Kartana ★", "Litwick ★", "Raikou ★", "Azelf ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Rainstorm",
+          code: "BigXRain",
+          viName: "Mưa bão (Rainstorm)",
+          normal: 41,
+          advanced: 46,
+          spawns: ["Shellder ★", "Piplup ★", "Farfetch'd ★", "Litwick ★", "Lugia ★", "Thundurus ★", "Xurkitree ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Phione ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Sandstorm",
+          code: "SandHail",
+          viName: "Bão cát (Sandstorm)",
+          normal: 40,
+          advanced: 47,
+          spawns: ["Diglett ★", "Cyndaquil ★", "Flareon ★", "Archen ★", "Aerodactyl ★", "Dratini ★", "Beldum ★", "Entei ★", "Litwick ★", "Mesprit ★", "Tornadus ★", "Misdreavus ★", "Regirock ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Foggy",
+          code: "BigFog",
+          viName: "Sương mù (Foggy)",
+          normal: 38,
+          advanced: 46,
+          spawns: ["Litwick ★", "Fletchling ★", "Diglett ★", "Vulpix ★", "Cyndaquil ★", "Flareon ★", "Archen ★", "Latios ★", "Poipole ★", "Sandile ★", "Latias ★", "Virizion ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Light Snow",
+          code: "SmallSnow",
+          viName: "Tuyết nhẹ (Light Snow)",
+          normal: 37,
+          advanced: 49,
+          spawns: ["Smoochum ★", "Chikorita ★", "Amaura ★", "Piplup ★", "Nidoqueen ★", "Nidoking ★", "Glaceon ★", "Sneasel ★", "Carvanha ★", "Vanillite ★", "Litwick ★", "Bagon ★", "Snorunt ★", "Registeel ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Snow",
+          code: "BigSnow",
+          viName: "Tuyết rơi (Snow)",
+          normal: 35,
+          advanced: 49,
+          spawns: ["Smoochum ★", "Delibird ★", "Piplup ★", "Vanillite ★", "Slakoth ★", "Glaceon ★", "Snorunt ★", "Litwick ★", "Kyurem ★", "Xerneas ★", "Regice ★", "Tapu Bulu ★", "Uxie ★", "Misdreavus ★", "Vigoroth ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★"]
+        },
+        {
+          type: "Blizzard",
+          code: "SnowStorm",
+          viName: "Bão tuyết (Blizzard)",
+          normal: 37,
+          advanced: 46,
+          spawns: ["Smoochum ★", "Piplup ★", "Vanillite ★", "Glaceon ★", "Snorunt ★", "Litwick ★", "Tapu Fini ★", "Tapu Koko ★", "Misdreavus ★", "Mismagius ★", "Mimikyu ★", "Numel ★", "Sableye ★", "Dewpider ★", "Pancham ★", "Oranguru ★", "Articuno", "Yveltal", "Absol", "Cryogonal"]
+        }
+      ];
+
+      function buildWeatherSchedule() {
+        return WEATHER_RAW_UTC.map(([day, type, sTime, eTime], idx) => {
+          const [sh, sm] = sTime.split(":").map(Number);
+          const [eh, em] = eTime.split(":").map(Number);
+          const sMs = Date.UTC(2026, 11, day, sh, sm, 0);
+          const eMs = Date.UTC(2026, 11, day, eh, em, 0);
+          const vnStart = new Date(sMs + 7 * 3600000);
+          const vnEnd = new Date(eMs + 7 * 3600000);
+          const p2 = (n) => String(n).padStart(2, "0");
+          const vnDateStr = `${p2(vnStart.getUTCDate())}/${p2(vnStart.getUTCMonth() + 1)}`;
+          const vnRange = `${p2(vnStart.getUTCHours())}:${p2(vnStart.getUTCMinutes())} – ${p2(vnEnd.getUTCHours())}:${p2(vnEnd.getUTCMinutes())} · ${vnDateStr}`;
+          const utcRange = `${sTime} – ${eTime} UTC+0 (${p2(day)}/12)`;
+          const spawnObj = WEATHER_SPAWNS.find((w) => w.type === type);
+          const featured = spawnObj ? spawnObj.spawns.slice(0, 6) : [];
+          const totalSpawns = spawnObj ? spawnObj.normal + spawnObj.advanced : 80;
+          return {
+            id: `w_${idx}_${day}`,
+            type,
+            viName: WEATHER_VI_MAP[type] || type,
+            sMs,
+            eMs,
+            vnRange,
+            utcRange,
+            featured,
+            extraCount: Math.max(0, totalSpawns - featured.length)
+          };
+        });
+      }
+
+      const WEATHER_SCHEDULE = buildWeatherSchedule();
+
+      const ROTATION_DEC_2026 = [
+        { day: 1, weekday: "T3", name: "Ho-Oh", types: ["Fire", "Flying"], role: "" },
+        { day: 2, weekday: "T4", name: "Dark Ho-Oh", types: ["Fire", "Flying"], role: "" },
+        { day: 3, weekday: "T5", name: "Crystal Onix", types: ["Rock", "Ground"], role: "" },
+        { day: 4, weekday: "T6", name: "Jirachi", types: ["Steel", "Psychic"], role: "" },
+        { day: 5, weekday: "T7", name: "Nihilego", types: ["Rock", "Poison"], role: "" },
+        { day: 6, weekday: "CN", name: "Groudon", types: ["Ground"], role: "" },
+        { day: 7, weekday: "T2", name: "Kyogre", types: ["Water"], role: "" },
+        { day: 8, weekday: "T3", name: "Deoxys", types: ["Psychic"], role: "" },
+        { day: 9, weekday: "T4", name: "Regigigas", types: ["Normal"], role: "SUPPORT" },
+        { day: 10, weekday: "T5", name: "Cobalion", types: ["Steel", "Fighting"], role: "" },
+        { day: 11, weekday: "T6", name: "Agatha's Gengar", types: ["Ghost", "Poison"], role: "" },
+        { day: 12, weekday: "T7", name: "Core of Zygarde", types: ["Dragon", "Ground"], role: "", shards: "160 Shards" },
+        { day: 13, weekday: "CN", name: "Magearna", types: ["Steel", "Fairy"], role: "" },
+        { day: 14, weekday: "T2", name: "Volcanion", types: ["Fire", "Water"], role: "SUPPORT" },
+        { day: 15, weekday: "T3", name: "Soul Heart", types: ["Steel", "Fairy"], role: "" },
+        { day: 16, weekday: "T4", name: "Tapu Lele", types: ["Psychic", "Fairy"], role: "" },
+        { day: 17, weekday: "T5", name: "Meloetta", types: ["Normal", "Psychic"], role: "" },
+        { day: 18, weekday: "T6", name: "Lance's Dragonite", types: ["Dragon", "Flying"], role: "" },
+        { day: 19, weekday: "T7", name: "Meltan", types: ["Steel"], role: "" },
+        { day: 20, weekday: "CN", name: "Solgaleo", types: ["Psychic", "Steel"], role: "" },
+        { day: 21, weekday: "T2", name: "Lunala", types: ["Psychic", "Ghost"], role: "" },
+        { day: 22, weekday: "T3", name: "Diancie", types: ["Rock", "Fairy"], role: "" },
+        { day: 23, weekday: "T4", name: "Stakataka", types: ["Rock", "Steel"], role: "" },
+        { day: 24, weekday: "T5", name: "Celesteela", types: ["Steel", "Flying"], role: "" },
+        { day: 25, weekday: "T6", name: "Steven's Metagross", types: ["Steel", "Psychic"], role: "" },
+        { day: 26, weekday: "T7", name: "Suicune", types: ["Water"], role: "" },
+        { day: 27, weekday: "CN", name: "Reshiram", types: ["Dragon", "Fire"], role: "" },
+        { day: 28, weekday: "T2", name: "Zekrom", types: ["Dragon", "Electric"], role: "" },
+        { day: 29, weekday: "T3", name: "Victini", types: ["Psychic", "Fire"], role: "UNIVERSAL SUPPORT" },
+        { day: 30, weekday: "T4", name: "Spell of the Unown", types: ["Psychic"], role: "" },
+        { day: 31, weekday: "T5", name: "Arceus", types: ["Normal"], role: "" }
+      ];
+
+      // ================== STATE ==================
+      let state = {
+        activeTab: "events",
+        activeRotSubtab: "legendary",
+        weatherScope: "upcoming",
+        rotationScope: "upcoming",
+        alertsEnabled: false,
+        leadTimeMin: 10,
+        soundEnabled: true,
+        notifiedKeys: new Set(),
+        selectedWeatherType: "ALL",
+        weatherQuery: "",
+        rotationQuery: "",
+        rotationType: "ALL",
+        favorites: [],
+        vitClaimTimestamp: null
+      };
+
+      try {
+        const savedFavs = localStorage.getItem("pw_vn_favs");
+        if (savedFavs) state.favorites = JSON.parse(savedFavs);
+        const savedVit = localStorage.getItem("pw_vn_vit_claim");
+        if (savedVit) state.vitClaimTimestamp = Number(savedVit);
+        const savedAlerts = localStorage.getItem("pw_vn_alerts");
+        if (savedAlerts === "true") state.alertsEnabled = true;
+      } catch (e) {}
+
+      function savePrefs() {
+        try {
+          localStorage.setItem("pw_vn_favs", JSON.stringify(state.favorites));
+          localStorage.setItem("pw_vn_alerts", String(state.alertsEnabled));
+          if (state.vitClaimTimestamp) {
+            localStorage.setItem("pw_vn_vit_claim", String(state.vitClaimTimestamp));
+          }
+        } catch (e) {}
+      }
+
+      // ================== TIME HELPERS (UTC+7) ==================
+      function getVNNowParts() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const vnDate = new Date(utcMs + 7 * 3600000);
+        const utcDate = new Date(utcMs);
+        return { now, vnDate, utcDate };
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatHMS(secTotal) {
+        const s = Math.max(0, Math.floor(secTotal));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const sec = s % 60;
+        return `${pad2(h)}:${pad2(m)}:${pad2(sec)}`;
+      }
+
+      function formatCountdownSmart(secTotal) {
+        const s = Math.max(0, Math.floor(secTotal));
+        if (s >= 86400) {
+          const days = Math.floor(s / 86400);
+          const hrs = Math.floor((s % 86400) / 3600);
+          return `${days} ngày ${hrs} giờ`;
+        }
+        return formatHMS(s);
+      }
+
+      // ================== AUDIO & TOAST ==================
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = [587.33, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + idx * 0.14 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.14);
+            osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      function showToast(title, message, tone = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const colors = {
+          info: "border-blue-500/50 bg-slate-900/95 text-blue-200",
+          success: "border-emerald-500/50 bg-slate-900/95 text-emerald-200",
+          warn: "border-amber-500/50 bg-slate-900/95 text-amber-200"
+        };
+        const el = document.createElement("div");
+        el.className = `pointer-events-auto rounded-xl border p-3.5 shadow-2xl transition-all duration-300 ${colors[tone] || colors.info}`;
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-white">${title}</div>
+              <div class="text-xs text-slate-300 mt-0.5">${message}</div>
+            </div>
+            <button type="button" class="text-slate-400 hover:text-white text-xs px-1" aria-label="Đóng">✕</button>
+          </div>
+        `;
+        el.querySelector("button").addEventListener("click", () => el.remove());
+        container.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, 6500);
+      }
+
+      function triggerAlert(title, body) {
+        playChime();
+        showToast(title, body, "warn");
+        try {
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification(title, { body });
+          }
+        } catch (e) {}
+      }
+
+      // ================== TAB SWITCHER ==================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          b.setAttribute("aria-selected", b.getAttribute("data-tab") === tab ? "true" : "false");
+        });
+        ["events", "weather", "rotation"].forEach((id) => {
+          const panel = document.getElementById(`panel-${id}`);
+          if (panel) panel.classList.toggle("hidden", id !== tab);
+        });
+      }
+
+      // ================== EVENT STATUS ENGINE ==================
+      function evaluateDailyEvent(ev, vnDate) {
+        const curMin = vnDate.getHours() * 60 + vnDate.getMinutes();
+        const curSec = curMin * 60 + vnDate.getSeconds();
+        const sSec = ev.vnStartMin * 60;
+        const eSec = ev.vnEndMin * 60;
+
+        const wrappedCurSec = curSec + 86400;
+        if (curSec >= sSec && curSec < eSec) {
+          return { status: "LIVE", label: "Đang diễn ra", remainSec: eSec - curSec, untilStartSec: 0 };
+        }
+        if (ev.vnEndMin > 1440 && wrappedCurSec >= sSec && wrappedCurSec < eSec) {
+          return { status: "LIVE", label: "Đang diễn ra", remainSec: eSec - wrappedCurSec, untilStartSec: 0 };
+        }
+
+        let untilStart = sSec - curSec;
+        if (untilStart <= 0) untilStart += 86400;
+
+        if (untilStart <= 3600) {
+          return { status: "NEXT", label: "Sắp diễn ra", remainSec: 0, untilStartSec: untilStart };
+        }
+        return { status: "UPCOMING", label: "Trong ngày", remainSec: 0, untilStartSec: untilStart };
+      }
+
+      function renderEvents() {
+        const { vnDate } = getVNNowParts();
+        const listEl = document.getElementById("events-list");
+        if (!listEl) return;
+
+        const evaluated = DAILY_EVENTS.map((ev) => ({
+          ev,
+          info: evaluateDailyEvent(ev, vnDate)
+        }));
+
+        evaluated.sort((a, b) => {
+          const rank = { LIVE: 0, NEXT: 1, UPCOMING: 2 };
+          if (rank[a.info.status] !== rank[b.info.status]) {
+            return rank[a.info.status] - rank[b.info.status];
+          }
+          return a.info.untilStartSec - b.info.untilStartSec;
+        });
+
+        listEl.innerHTML = evaluated.map(({ ev, info }) => {
+          const isLive = info.status === "LIVE";
+          const isNext = info.status === "NEXT";
+          const badgeClass = isLive
+            ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+            : isNext
+            ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+            : "bg-slate-800 text-slate-300 border-slate-700";
+          const timerLabel = isLive
+            ? `Còn lại: ${formatHMS(info.remainSec)}`
+            : `Bắt đầu sau: ${formatHMS(info.untilStartSec)}`;
+
+          return `
+            <div class="glass-card rounded-xl p-4 flex flex-col justify-between gap-2.5 ${isLive ? "ring-1 ring-emerald-500/40" : ""}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-medium text-blue-400 uppercase tracking-wide">${ev.category}</span>
+                  <h4 class="text-sm font-bold text-white mt-0.5">${ev.name}</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">${ev.desc}</p>
+                </div>
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border shrink-0 ${badgeClass}">
+                  ${info.label}
+                </span>
+              </div>
+              <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="text-white font-semibold">${ev.vnLabel} (VN)</span>
+                  <span class="text-slate-500 ml-1.5 text-[11px]">[${ev.utcLabel}]</span>
+                </div>
+                <span class="font-mono font-semibold ${isLive ? "text-emerald-300" : "text-amber-300"}">${timerLabel}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const highlight = evaluated.find((x) => x.info.status === "NEXT") || evaluated[0];
+        if (highlight) {
+          const ovBadge = document.getElementById("overview-event-badge");
+          const ovTitle = document.getElementById("overview-event-title");
+          const ovTime = document.getElementById("overview-event-time");
+          const ovCd = document.getElementById("overview-event-countdown");
+          if (ovBadge && ovTitle && ovTime && ovCd) {
+            ovBadge.textContent = highlight.info.label;
+            ovBadge.className = `px-2 py-0.5 text-[11px] font-semibold rounded-full border ${
+              highlight.info.status === "LIVE"
+                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                : "bg-amber-500/20 text-amber-300 border-amber-500/40"
+            }`;
+            ovTitle.textContent = highlight.ev.name;
+            ovTime.textContent = `${highlight.ev.vnLabel} · Giờ Việt Nam`;
+            ovCd.textContent = highlight.info.status === "LIVE"
+              ? `Còn ${formatHMS(highlight.info.remainSec)}`
+              : `Sau ${formatHMS(highlight.info.untilStartSec)}`;
+          }
+        }
+
+        if (state.alertsEnabled) {
+          const leadSec = state.leadTimeMin * 60;
+          const dayKey = `${vnDate.getFullYear()}-${vnDate.getMonth()}-${vnDate.getDate()}`;
+          evaluated.forEach(({ ev, info }) => {
+            if (info.status !== "LIVE" && info.untilStartSec > 0 && info.untilStartSec <= leadSec) {
+              const key = `${dayKey}_${ev.id}`;
+              if (!state.notifiedKeys.has(key)) {
+                state.notifiedKeys.add(key);
+                const minsLeft = Math.ceil(info.untilStartSec / 60);
+                triggerAlert(
+                  `Sắp diễn ra: ${ev.name}`,
+                  `Bắt đầu lúc ${ev.vnLabel} giờ VN (còn khoảng ${minsLeft} phút).`
+                );
+              }
+            }
+          });
+        }
+      }
+
+      function renderServerLaunches() {
+        const el = document.getElementById("server-launch-list");
+        if (!el) return;
+        el.innerHTML = SERVER_LAUNCHES.map((s) => `
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs">
+            <div>
+              <span class="font-bold text-white">${s.name}</span>
+              <span class="text-slate-400 ml-2">${s.vn}</span>
+              <span class="text-slate-500 ml-1 text-[11px]">(${s.utc})</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold text-[11px]">${s.status}</span>
+          </div>
+        `).join("");
+      }
+
+      function updateVitTimer() {
+        const el = document.getElementById("vit-timer-text");
+        if (!el) return;
+        if (!state.vitClaimTimestamp) {
+          el.textContent = "Chưa đặt bộ đếm 4 giờ";
+          return;
+        }
+        const target = state.vitClaimTimestamp + 4 * 3600 * 1000;
+        const diffSec = Math.floor((target - Date.now()) / 1000);
+        if (diffSec <= 0) {
+          el.textContent = "Đã sẵn sàng nhận lượt VIT tiếp theo!";
+          el.className = "text-xs font-semibold text-emerald-300";
+        } else {
+          el.textContent = `Mở khóa lượt kế sau: ${formatHMS(diffSec)}`;
+          el.className = "text-xs font-mono text-amber-300";
+        }
+      }
+
+      // ================== WEATHER ENGINE ==================
+      function renderWeatherSchedule() {
+        const nowMs = Date.now();
+        const listEl = document.getElementById("weather-schedule-list");
+        if (!listEl) return;
+
+        let activeItem = null;
+        let nextItems = [];
+
+        WEATHER_SCHEDULE.forEach((w) => {
+          if (nowMs >= w.sMs && nowMs < w.eMs) {
+            activeItem = { w, countdownText: `Còn lại ${formatHMS((w.eMs - nowMs) / 1000)}` };
+          } else if (nowMs < w.sMs) {
+            nextItems.push(w);
+          }
+        });
+
+        const visibleItems = state.weatherScope === "upcoming"
+          ? WEATHER_SCHEDULE.filter((w) => nowMs < w.eMs)
+          : WEATHER_SCHEDULE;
+
+        if (visibleItems.length === 0) {
+          listEl.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-400">Không có sự kiện thời tiết sắp tới trong tháng 12/2026.</div>`;
+        } else {
+          listEl.innerHTML = visibleItems.map((w) => {
+            const isLive = nowMs >= w.sMs && nowMs < w.eMs;
+            const isPast = nowMs >= w.eMs;
+            let statusLabel = "Sắp tới";
+            let badgeCls = "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+            let countdownText = `Bắt đầu sau ${formatCountdownSmart((w.sMs - nowMs) / 1000)}`;
+
+            if (isLive) {
+              statusLabel = "Đang diễn ra";
+              badgeCls = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+              countdownText = `Còn lại ${formatHMS((w.eMs - nowMs) / 1000)}`;
+            } else if (isPast) {
+              statusLabel = "Đã kết thúc";
+              badgeCls = "bg-slate-800 text-slate-400 border-slate-700";
+              countdownText = "Đã qua khung giờ";
+            }
+
+            return `
+              <div class="rounded-xl p-4 bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-3 ${isLive ? "ring-1 ring-emerald-500/50" : ""}">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 class="text-sm font-bold text-white">${w.viName}</h4>
+                    <div class="text-xs font-semibold text-cyan-300 mt-0.5">${w.vnRange} (Giờ VN)</div>
+                    <div class="text-[11px] text-slate-500">${w.utcRange}</div>
+                  </div>
+                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full border shrink-0 ${badgeCls}">${statusLabel}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${w.featured.map((p) => `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-200 text-[11px] border border-slate-700">${p}</span>`).join("")}
+                  <span class="px-2 py-0.5 rounded-md bg-slate-950 text-slate-400 text-[11px]">+${w.extraCount} spawns</span>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-xs font-mono ${isLive ? "text-emerald-300" : isPast ? "text-slate-500" : "text-slate-300"}">
+                  ${countdownText}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const ovW = activeItem || (nextItems[0] ? { w: nextItems[0], countdownText: `Sau ${formatCountdownSmart((nextItems[0].sMs - nowMs) / 1000)}` } : { w: WEATHER_SCHEDULE[0], countdownText: "Xem lịch" });
+        const ovBadge = document.getElementById("overview-weather-badge");
+        const ovTitle = document.getElementById("overview-weather-title");
+        const ovTime = document.getElementById("overview-weather-time");
+        const ovNext = document.getElementById("overview-weather-next");
+        const ovCd = document.getElementById("overview-weather-countdown");
+        if (ovBadge && ovTitle && ovTime && ovNext && ovCd) {
+          ovBadge.textContent = activeItem ? "Đang diễn ra" : "Sắp tới";
+          ovBadge.className = `px-2 py-0.5 text-[11px] font-semibold rounded-full border ${
+            activeItem ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-cyan-500/15 text-cyan-300 border-cyan-500/30"
+          }`;
+          ovTitle.textContent = ovW.w.viName;
+          ovTime.textContent = `${ovW.w.vnRange} · Giờ Việt Nam`;
+          const upcomingPreview = activeItem ? nextItems[0] : nextItems[1];
+          ovNext.textContent = upcomingPreview
+            ? `Tiếp theo: ${upcomingPreview.viName} (${upcomingPreview.vnRange})`
+            : "Bấm để xem toàn bộ lịch thời tiết";
+          ovCd.textContent = ovW.countdownText;
+        }
+      }
+
+      function renderWeatherFilters() {
+        const pillsEl = document.getElementById("weather-filter-pills");
+        if (!pillsEl) return;
+        const types = ["ALL", ...WEATHER_SPAWNS.map((w) => w.type)];
+        pillsEl.innerHTML = types.map((t) => {
+          const active = state.selectedWeatherType === t;
+          const label = t === "ALL" ? "Tất cả (9 thời tiết)" : t;
+          return `
+            <button type="button" data-weather-type="${t}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+              active
+                ? "bg-cyan-600 text-white border-cyan-400"
+                : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800"
+            }">${label}</button>
+          `;
+        }).join("");
+      }
+
+      function renderWeatherSpawns() {
+        const gridEl = document.getElementById("weather-spawns-grid");
+        if (!gridEl) return;
+        const q = state.weatherQuery.trim().toLowerCase();
+
+        const filtered = WEATHER_SPAWNS.filter((w) => {
+          if (state.selectedWeatherType !== "ALL" && w.type !== state.selectedWeatherType) return false;
+          if (!q) return true;
+          return (
+            w.viName.toLowerCase().includes(q) ||
+            w.type.toLowerCase().includes(q) ||
+            w.spawns.some((s) => s.toLowerCase().includes(q))
+          );
+        });
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-400">Không tìm thấy Pokémon hoặc loại thời tiết phù hợp.</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map((w) => `
+          <div class="rounded-xl p-4 bg-slate-900/80 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-white">${w.viName}</h4>
+                <span class="text-[11px] text-slate-400">Mã: ${w.code}</span>
+              </div>
+              <div class="text-right text-[11px] text-slate-300">
+                <div>Normal: <strong>${w.normal}</strong></div>
+                <div>Advanced: <strong class="text-cyan-300">${w.advanced}</strong></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${w.spawns.map((sp) => {
+                const match = q && sp.toLowerCase().includes(q);
+                return `<span class="px-2 py-0.5 rounded text-[11px] border ${
+                  match
+                    ? "bg-amber-500/25 text-amber-200 border-amber-400"
+                    : "bg-slate-950 text-slate-300 border-slate-800"
+                }">${sp}</span>`;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      // ================== X10 ROTATION ENGINE ==================
+      const TYPE_BADGE_MAP = {
+        Fire: "bg-orange-500/20 text-orange-300 border-orange-500/30",
+        Water: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+        Dragon: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30",
+        Steel: "bg-slate-400/20 text-slate-200 border-slate-400/30",
+        Psychic: "bg-pink-500/20 text-pink-300 border-pink-500/30",
+        Fairy: "bg-rose-400/20 text-rose-200 border-rose-400/30",
+        Ground: "bg-amber-700/30 text-amber-200 border-amber-600/40",
+        Rock: "bg-stone-500/25 text-stone-200 border-stone-500/40",
+        Ghost: "bg-purple-600/25 text-purple-200 border-purple-500/40",
+        Poison: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/30",
+        Flying: "bg-sky-500/20 text-sky-300 border-sky-500/30",
+        Fighting: "bg-red-600/20 text-red-300 border-red-500/30",
+        Electric: "bg-yellow-500/20 text-yellow-200 border-yellow-500/30",
+        Normal: "bg-neutral-500/20 text-neutral-300 border-neutral-500/30"
+      };
+
+      function getCurrentRotationDay() {
+        const { utcDate } = getVNNowParts();
+        return utcDate.getUTCMonth() === 11 && utcDate.getUTCFullYear() === 2026 ? utcDate.getUTCDate() : 12;
+      }
+
+      function renderRotation() {
+        const gridEl = document.getElementById("rotation-grid");
+        if (!gridEl) return;
+
+        const todayDay = getCurrentRotationDay();
+        const q = state.rotationQuery.trim().toLowerCase();
+        const tf = state.rotationType;
+
+        // Update overview rotation card dynamically
+        const todayItem = ROTATION_DEC_2026.find((r) => r.day === todayDay) || ROTATION_DEC_2026[11];
+        const next1 = ROTATION_DEC_2026.find((r) => r.day === todayDay + 1);
+        const next2 = ROTATION_DEC_2026.find((r) => r.day === todayDay + 2);
+        const ovRotDate = document.getElementById("overview-rotation-date");
+        const ovRotTitle = document.getElementById("overview-rotation-title");
+        const ovRotMeta = document.getElementById("overview-rotation-meta");
+        const ovRotNext = document.getElementById("overview-rotation-next");
+        if (ovRotDate && ovRotTitle && ovRotMeta && ovRotNext) {
+          ovRotDate.textContent = `${pad2(todayItem.day)}/12/2026`;
+          ovRotTitle.textContent = todayItem.name;
+          ovRotMeta.textContent = `${todayItem.types.join(" · ")}${todayItem.shards ? " · " + todayItem.shards : ""}${todayItem.role ? " · " + todayItem.role : ""}`;
+          const previews = [next1, next2].filter(Boolean).map((x) => `${pad2(x.day)}/12 ${x.name}`);
+          ovRotNext.textContent = previews.length ? `Sắp tới: ${previews.join(" → ")}` : "Bấm để xem toàn bộ lịch rút x10";
+        }
+
+        const filtered = ROTATION_DEC_2026.filter((item) => {
+          if (state.rotationScope === "upcoming" && item.day < todayDay) return false;
+          if (q && !item.name.toLowerCase().includes(q)) return false;
+          if (tf === "SUPPORT") return item.role.includes("SUPPORT");
+          if (tf === "FAV") return state.favorites.includes(item.day);
+          if (tf !== "ALL") return item.types.includes(tf);
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-slate-400">Không có banner nào khớp với bộ lọc hiện tại.</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map((item) => {
+          const isToday = item.day === todayDay;
+          const isPast = item.day < todayDay;
+          const isFav = state.favorites.includes(item.day);
+          return `
+            <div class="rounded-xl p-3.5 bg-slate-900/85 border ${isToday ? "border-purple-400 ring-1 ring-purple-500/40" : "border-slate-800"} ${isPast ? "opacity-60" : ""} flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-mono font-bold ${isToday ? "text-purple-300" : "text-slate-400"}">${pad2(item.day)}/12 · ${item.weekday}</span>
+                    ${isToday ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-purple-500 text-white">HÔM NAY</span>` : ""}
+                    ${!isToday && !isPast ? `<span class="px-1.5 py-0.5 text-[10px] font-semibold rounded bg-slate-800 text-cyan-300">SẮP TỚI</span>` : ""}
+                  </div>
+                  <h4 class="text-sm font-bold text-white mt-1">${item.name}</h4>
+                </div>
+                <button type="button" data-fav-day="${item.day}" class="p-1.5 rounded-lg border border-slate-800 hover:border-amber-400/50 transition-colors ${isFav ? "text-amber-400 bg-amber-500/10" : "text-slate-500 hover:text-amber-300"}" title="Đánh dấu quan tâm">
+                  <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? "fill-amber-400" : ""}"></i>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${item.types.map((tp) => `<span class="px-2 py-0.5 rounded text-[11px] font-medium border ${TYPE_BADGE_MAP[tp] || "bg-slate-800 text-slate-300 border-slate-700"}">${tp}</span>`).join("")}
+                ${item.role ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${item.role}</span>` : ""}
+                ${item.shards ? `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300">${item.shards}</span>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // ================== CLOCK & LOOP ==================
+      function tick() {
+        const { vnDate, utcDate } = getVNNowParts();
+        const clockVn = document.getElementById("clock-vn");
+        const clockUtc = document.getElementById("clock-utc");
+        if (clockVn) {
+          clockVn.textContent = `${pad2(vnDate.getHours())}:${pad2(vnDate.getMinutes())}:${pad2(vnDate.getSeconds())}`;
+        }
+        if (clockUtc) {
+          clockUtc.textContent = `${pad2(utcDate.getHours())}:${pad2(utcDate.getMinutes())}:${pad2(utcDate.getSeconds())}`;
+        }
+
+        const curSec = vnDate.getHours() * 3600 + vnDate.getMinutes() * 60 + vnDate.getSeconds();
+        const resetSec = 7 * 3600;
+        let untilReset = resetSec - curSec;
+        if (untilReset <= 0) untilReset += 86400;
+        const ovRotCd = document.getElementById("overview-rotation-countdown");
+        if (ovRotCd) ovRotCd.textContent = formatHMS(untilReset);
+
+        renderEvents();
+        renderWeatherSchedule();
+        updateVitTimer();
+      }
+
+      // ================== EVENT LISTENERS ==================
+      function updateAlertBtnUI() {
+        const btn = document.getElementById("btn-toggle-alerts");
+        const lbl = document.getElementById("alert-btn-label");
+        if (!btn || !lbl) return;
+        if (state.alertsEnabled) {
+          btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-emerald-600/20 border-emerald-500/50 text-emerald-300 hover:bg-emerald-600/30";
+          lbl.textContent = "Thông báo: BẬT";
+        } else {
+          btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800";
+          lbl.textContent = "Bật thông báo";
+        }
+      }
+
+      document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-jump-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-weather-scope]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.weatherScope = btn.getAttribute("data-weather-scope");
+          document.querySelectorAll("[data-weather-scope]").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "weather-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white"
+              : "weather-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white";
+          });
+          renderWeatherSchedule();
+        });
+      });
+
+      document.querySelectorAll("[data-rot-scope]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rotationScope = btn.getAttribute("data-rot-scope");
+          document.querySelectorAll("[data-rot-scope]").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "rot-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white"
+              : "rot-scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white";
+          });
+          renderRotation();
+        });
+      });
+
+      document.querySelectorAll("[data-rot-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sub = btn.getAttribute("data-rot-tab");
+          state.activeRotSubtab = sub;
+          document.querySelectorAll("[data-rot-tab]").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "rot-subtab px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 text-white"
+              : "rot-subtab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-700 hover:text-white";
+          });
+          ["legendary", "happy", "flash"].forEach((id) => {
+            const p = document.getElementById(`rot-panel-${id}`);
+            if (p) p.classList.toggle("hidden", id !== sub);
+          });
+        });
+      });
+
+      document.getElementById("btn-toggle-alerts").addEventListener("click", () => {
+        state.alertsEnabled = !state.alertsEnabled;
+        savePrefs();
+        updateAlertBtnUI();
+        if (state.alertsEnabled) {
+          try {
+            if ("Notification" in window && Notification.permission === "default") {
+              Notification.requestPermission();
+            }
+          } catch (e) {}
+          showToast("Đã bật thông báo lịch máy chủ", `Sẽ nhắc trước ${state.leadTimeMin} phút khi sự kiện sắp mở.`, "success");
+        } else {
+          showToast("Đã tắt thông báo tự động", "Bạn có thể bật lại bất cứ lúc nào.", "info");
+        }
+      });
+
+      document.getElementById("select-lead-time").addEventListener("change", (e) => {
+        state.leadTimeMin = Number(e.target.value);
+      });
+
+      document.getElementById("chk-sound").addEventListener("change", (e) => {
+        state.soundEnabled = e.target.checked;
+      });
+
+      document.getElementById("btn-test-notify").addEventListener("click", () => {
+        triggerAlert("Thông báo thử nghiệm", "Treasure Raid sẽ mở lúc 20:00 Giờ Việt Nam!");
+      });
+
+      document.getElementById("btn-vit-claim").addEventListener("click", () => {
+        state.vitClaimTimestamp = Date.now();
+        savePrefs();
+        updateVitTimer();
+        showToast("Đã ghi nhận lượt VIT Feast", "Bộ đếm 4 giờ cho lượt tiếp theo đã bắt đầu.", "success");
+      });
+
+      document.getElementById("weather-filter-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-weather-type]");
+        if (!btn) return;
+        state.selectedWeatherType = btn.getAttribute("data-weather-type");
+        renderWeatherFilters();
+        renderWeatherSpawns();
+      });
+
+      document.getElementById("input-weather-search").addEventListener("input", (e) => {
+        state.weatherQuery = e.target.value;
+        renderWeatherSpawns();
+      });
+
+      document.getElementById("input-rotation-search").addEventListener("input", (e) => {
+        state.rotationQuery = e.target.value;
+        renderRotation();
+      });
+
+      document.getElementById("select-rotation-type").addEventListener("change", (e) => {
+        state.rotationType = e.target.value;
+        renderRotation();
+      });
+
+      document.getElementById("rotation-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-fav-day]");
+        if (!btn) return;
+        const day = Number(btn.getAttribute("data-fav-day"));
+        if (state.favorites.includes(day)) {
+          state.favorites = state.favorites.filter((d) => d !== day);
+        } else {
+          state.favorites.push(day);
+        }
+        savePrefs();
+        renderRotation();
+      });
+
+      document.getElementById("btn-copy-code").addEventListener("click", () => {
+        const code = "POKELANDWORLD";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => {
+            showToast("Đã sao chép mã nạp", "Mã POKELANDWORLD đã được sao chép vào bộ nhớ tạm.", "success");
+          }).catch(() => {
+            showToast("Mã nạp: POKELANDWORLD", "Hãy nhập mã POKELANDWORLD khi nạp tiền tại MastersWallet.", "info");
+          });
+        } else {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = code;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            showToast("Đã sao chép mã nạp", "Mã POKELANDWORLD đã được sao chép vào bộ nhớ tạm.", "success");
+          } catch (e) {
+            showToast("Mã nạp: POKELANDWORLD", "Hãy nhập mã POKELANDWORLD khi nạp tiền tại MastersWallet.", "info");
+          }
+        }
+      });
+
+      // ================== INIT ==================
+      updateAlertBtnUI();
+      renderServerLaunches();
+      renderWeatherFilters();
+      renderWeatherSpawns();
+      renderRotation();
+      tick();
+      setInterval(tick, 1000);
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
